@@ -1,15 +1,20 @@
 import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema({
-  username: {
+  email: {
     type: String,
     required: true,
-    unique: true,
+    unique: true, // ensures no duplicate email
   },
   password: {
     type: String,
     required: true,
   },
+  
+  FullName:{
+    type:String,
+    required:false
+  }
 });
 
 const User = mongoose.model('User', userSchema);
