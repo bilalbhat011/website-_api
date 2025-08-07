@@ -2,6 +2,7 @@ import express from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import authRoutes from './routes/authRoutes.js';
+import imageRoutes from './routes/imageRoutes.js'
 import cors from 'cors';
 
 
@@ -14,6 +15,8 @@ app.use(cors());
 
 
 app.use('/api/auth', authRoutes);
+app.use('/api/images', imageRoutes);
+
 
 const PORT = process.env.PORT || 5000;
 
